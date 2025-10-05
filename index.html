@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SARA - Smart Road Assistant</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #4cc9f0;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4bb543;
+            --warning: #fca311;
+            --danger: #e63946;
+            --gray: #6c757d;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            background-color: #f5f7ff;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+            color: var(--accent);
+        }
+
+        .logo-text h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .logo-text p {
+            font-size: 0.8rem;
+            opacity: 0.9;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" preserveAspectRatio="none"><path d="M0,0 V100 Q500,50 1000,100 V0Z" fill="rgba(255,255,255,0.05)"/></svg>');
+            background-size: cover;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h2 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            box-shadow: 0 4px 10px rgba(76, 201, 240, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(76, 201, 240, 0.4);
+        }
+
+        /* Form Section */
+        .form-section {
+            padding: 5rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .form-header {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 1.5rem 2rem;
+        }
+
+        .form-header h3 {
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-body {
+            padding: 2rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .input-with-icon {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px 12px 45px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+        }
+
+        textarea {
+            padding-left: 15px;
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.4);
+        }
+
+        /* Mechanics Section */
+        .mechanics-section {
+            padding: 5rem 0;
+            background-color: var(--light);
+        }
+
+        .mechanics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .mechanic-card {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .mechanic-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .mechanic-header {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .mechanic-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .mechanic-info h3 {
+            margin-bottom: 5px;
+        }
+
+        .mechanic-info p {
+            opacity: 0.9;
+            font-size: 0.9rem;
+        }
+
+        .mechanic-body {
+            padding: 1.5rem;
+        }
+
+        .mechanic-detail {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            color: var(--gray);
+        }
+
+        .mechanic-detail i {
+            width: 20px;
+            margin-right: 10px;
+            color: var(--primary);
+        }
+
+        .services {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 15px 0;
+        }
+
+        .service-tag {
+            background-color: rgba(67, 97, 238, 0.1);
+            color: var(--primary);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .call-btn {
+            display: block;
+            text-align: center;
+            background-color: var(--success);
+            color: white;
+            padding: 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 15px;
+            transition: var(--transition);
+        }
+
+        .call-btn:hover {
+            background-color: #3a9c35;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .footer-section p {
+            margin-bottom: 1rem;
+            opacity: 0.8;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 1rem;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            background-color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                gap: 15px;
+            }
+
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .mechanics-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-car-battery logo-icon"></i>
+                    <div class="logo-text">
+                        <h1>SARA</h1>
+                        <p>Smart Road Assistant</p>
+                    </div>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Emergency Roadside Assistance When You Need It</h2>
+                <p>Quickly connect with nearby mechanics for fast, reliable help</p>
+                <a href="#form" class="btn">Get Help Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Form Section -->
+    <section class="form-section" id="form">
+        <div class="container">
+            <div class="section-header">
+                <h2>Get Your FREE Assistance</h2>
+                <p>Fill out the form below and we'll connect you with nearby mechanics</p>
+            </div>
+            <div class="form-container">
+                <div class="form-header">
+                    <h3><i class="fas fa-tools"></i> Request Assistance</h3>
+                </div>
+                <div class="form-body">
+                    <form id="assistanceForm">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="name">Full Name</label>
+                                <div class="input-with-icon">
+                                    <i class="fas fa-user input-icon"></i>
+                                    <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="mobile">Mobile Number</label>
+                                <div class="input-with-icon">
+                                    <i class="fas fa-phone input-icon"></i>
+                                    <input type="tel" id="mobile" name="mobile" placeholder="Enter your mobile number" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="vehicle">Vehicle Number</label>
+                                <div class="input-with-icon">
+                                    <i class="fas fa-car input-icon"></i>
+                                    <input type="text" id="vehicle" name="vehicle" placeholder="Enter vehicle number" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="location">Current Location</label>
+                                <div class="input-with-icon">
+                                    <i class="fas fa-map-marker-alt input-icon"></i>
+                                    <input type="text" id="location" name="location" placeholder="Enter your current location" required>
+                                </div>
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="issue">Vehicle Issue</label>
+                                <div class="input-with-icon">
+                                    <i class="fas fa-exclamation-triangle input-icon"></i>
+                                    <select id="issue" name="issue" required>
+                                        <option value="">Select an issue</option>
+                                        <option value="flat_tire">Flat Tire</option>
+                                        <option value="no_fuel">Out of Fuel</option>
+                                        <option value="engine_trouble">Engine Trouble</option>
+                                        <option value="battery_dead">Dead Battery</option>
+                                        <option value="accident">Accident</option>
+                                        <option value="locked_out">Locked Out</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="description">Additional Details (Optional)</label>
+                                <textarea id="description" name="description" placeholder="Provide any additional details about your issue"></textarea>
+                            </div>
+                        </div>
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-search"></i> Find Nearby Mechanics
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mechanics Section -->
+    <section class="mechanics-section" id="services">
+        <div class="container">
+            <div class="section-header">
+                <h2>Available Mechanics</h2>
+                <p>These mechanics are ready to help you in your area</p>
+            </div>
+            <div class="mechanics-grid" id="mechanicsList">
+                <!-- Mechanics will be dynamically inserted here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>SARA</h3>
+                    <p>Your trusted roadside assistance partner, connecting you with reliable mechanics when you need help the most.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <p><i class="fas fa-phone"></i> Emergency: 1-800-SARA-NOW</p>
+                    <p><i class="fas fa-envelope"></i> support@sara.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Help Street, City, Country</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Services</h3>
+                    <p>Tire Change</p>
+                    <p>Fuel Delivery</p>
+                    <p>Jump Start</p>
+                    <p>Lockout Service</p>
+                    <p>Towing</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 SARA - Smart Road Assistant. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mock database of mechanics
+        const mechanicsDatabase = [
+            {
+                id: 1,
+                name: "Raj Auto Works",
+                phone: "+91 98765 43210",
+                location: "MG Road",
+                distance: "0.5 km",
+                rating: 4.8,
+                services: ["Tire Change", "Jump Start", "Minor Repairs"],
+                availability: "Available Now",
+                experience: "8 years"
+            },
+            {
+                id: 2,
+                name: "Singh Mechanic",
+                phone: "+91 98765 43211",
+                location: "Near City Mall",
+                distance: "1.2 km",
+                rating: 4.5,
+                services: ["Fuel Delivery", "Tire Change", "Towing"],
+                availability: "Available in 15 mins",
+                experience: "5 years"
+            },
+            {
+                id: 3,
+                name: "Kumar Auto Care",
+                phone: "+91 98765 43212",
+                location: "Industrial Area",
+                distance: "2.1 km",
+                rating: 4.9,
+                services: ["Engine Trouble", "Battery Issues", "All Services"],
+                availability: "Available Now",
+                experience: "12 years"
+            },
+            {
+                id: 4,
+                name: "Sharma Motors",
+                phone: "+91 98765 43213",
+                location: "Highway Exit",
+                distance: "3.5 km",
+                rating: 4.7,
+                services: ["Towing", "Accident Assistance", "Lockout Service"],
+                availability: "Available in 20 mins",
+                experience: "10 years"
+            }
+        ];
+
+        // DOM Elements
+        const assistanceForm = document.getElementById('assistanceForm');
+        const mechanicsList = document.getElementById('mechanicsList');
+
+        // Event Listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load mechanics on page load
+            displayMechanics(mechanicsDatabase);
+            
+            // Handle form submission
+            assistanceForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                handleFormSubmission();
+            });
+            
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('nav a').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    document.querySelector(targetId).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+
+        // Handle form submission
+        function handleFormSubmission() {
+            // Get form data
+            const formData = {
+                name: document.getElementById('name').value,
+                mobile: document.getElementById('mobile').value,
+                vehicle: document.getElementById('vehicle').value,
+                location: document.getElementById('location').value,
+                issue: document.getElementById('issue').value,
+                description: document.getElementById('description').value
+            };
+            
+            // In a real application, you would send this data to a server
+            console.log('Form submitted:', formData);
+            
+            // For demo purposes, we'll simulate finding mechanics based on location
+            findNearbyMechanics(formData.location);
+            
+            // Scroll to mechanics section
+            document.getElementById('services').scrollIntoView({ behavior: 'smooth' });
+            
+            // Show success message
+            alert('Your request has been submitted! We found mechanics near you.');
+        }
+
+        // Find nearby mechanics (simulated)
+        function findNearbyMechanics(location) {
+            // Filter mechanics (in a real app, this would be based on actual location data)
+            // For demo, we'll just shuffle the array to simulate different results
+            const shuffledMechanics = [...mechanicsDatabase].sort(() => 0.5 - Math.random());
+            
+            // Take first 3 mechanics for display
+            const nearbyMechanics = shuffledMechanics.slice(0, 3);
+            
+            // Display mechanics
+            displayMechanics(nearbyMechanics);
+        }
+
+        // Display mechanics
+        function displayMechanics(mechanics) {
+            // Clear previous results
+            mechanicsList.innerHTML = '';
+            
+            // Display mechanics
+            mechanics.forEach(mechanic => {
+                const mechanicCard = createMechanicCard(mechanic);
+                mechanicsList.appendChild(mechanicCard);
+            });
+        }
+
+        // Create mechanic card element
+        function createMechanicCard(mechanic) {
+            const card = document.createElement('div');
+            card.className = 'mechanic-card';
+            
+            // Create avatar with first letter of name
+            const firstLetter = mechanic.name.charAt(0);
+            
+            // Services list as HTML
+            const servicesList = mechanic.services.map(service => 
+                `<span class="service-tag">${service}</span>`
+            ).join('');
+            
+            card.innerHTML = `
+                <div class="mechanic-header">
+                    <div class="mechanic-avatar">${firstLetter}</div>
+                    <div class="mechanic-info">
+                        <h3>${mechanic.name}</h3>
+                        <p>${mechanic.location} • ${mechanic.distance} away</p>
+                    </div>
+                </div>
+                <div class="mechanic-body">
+                    <div class="mechanic-detail">
+                        <i class="fas fa-star"></i>
+                        <span>Rating: ${mechanic.rating}/5</span>
+                    </div>
+                    <div class="mechanic-detail">
+                        <i class="fas fa-clock"></i>
+                        <span>${mechanic.availability}</span>
+                    </div>
+                    <div class="mechanic-detail">
+                        <i class="fas fa-briefcase"></i>
+                        <span>Experience: ${mechanic.experience}</span>
+                    </div>
+                    <div class="services">
+                        ${servicesList}
+                    </div>
+                    <a href="tel:${mechanic.phone}" class="call-btn">
+                        <i class="fas fa-phone"></i> Call ${mechanic.phone}
+                    </a>
+                </div>
+            `;
+            
+            return card;
+        }
+    </script>
+</body>
+</html>
